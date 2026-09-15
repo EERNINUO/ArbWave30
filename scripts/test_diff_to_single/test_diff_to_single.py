@@ -57,13 +57,15 @@ else:
         # 配置探头倍数
     oscilloscope.write(":CHAN1:PROB DEF")
         # 设置垂直标尺
-    oscilloscope.write(":CHAN1:SCAL 1") 
+    oscilloscope.write(":CHAN1:SCAL 1.5") 
         # 设置垂直位置
     oscilloscope.write(":CHAN1:OFFS 0")
         # 设置水平标尺
-    oscilloscope.write(":TIM:SCAL 5E-2")
+    oscilloscope.write(":TIM:SCAL 50E-3")
         # 设置水平位置
     oscilloscope.write(":TIM:DEL 0")
+        # 设置模式、
+    oscilloscope.write(":ACQ:MODE YT")
         # 配置触发
     oscilloscope.write(":TRIG:MODE AUTO")
     oscilloscope.write(":TRIG:RUN")
@@ -83,14 +85,14 @@ else:
     time.sleep(5)  # 等待示波器稳定
 
     for exponent in range(1, 8):  # 指数项
-        timescale = 0.5 / (10 ** exponent)
+        timescale = 0.50 / (10 ** exponent)
         oscilloscope.write(":TIM:SCAL " + str(timescale))
         for i in range(1, 10):  # 系数项
-            if exponent != 7 or i < 7:  
+            if exponent != 7 or i < 4:  
                 freq = i * 10 ** exponent
                 arbwave30.write("SOURce1:FREQuency " + str(freq))
                 time.sleep(0.2)  # 等待信号稳定
-                oscilloscope.write("MEAS:ADV:STAT:RES")  
+                oscilloscope.write("MEAS:ADV:STAT:RES")  # 清除测量结果
                 time.sleep(2)
                 oscilloscope.write(":MEAS:ADV:P1:STAT? MEAN")
                 time.sleep(0.2)
