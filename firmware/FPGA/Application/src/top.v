@@ -93,10 +93,12 @@ module ArbWave30 (
                         .slope_down_ctrl_word (ch1_slope_down_ctrl_word   )
                     );
 
+    // Assisted-by: DeepSeek - 修复 #17（连接 DCO 时钟域复位）
     dac_interface u_dac_interface (
                       .sys_clk   	    (sys_clk      ),
                       .data_clk  	    (dco          ),
                       .sys_rst_n 	    (sys_rst_n    ),
+                      .dco_rst_n 	    (dco_rst_n    ),
                       .ch1_data_in   	(ch1_data     ),
                       .ch1_data_out  	(ch1_data_out ),
                       .rst_p            (dac_ctrl_rst_p),
