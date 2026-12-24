@@ -129,6 +129,7 @@ void MX_FREERTOS_Init(void) {
 void scpi_task(void *argument)
 {
   /* init code for USB_DEVICE */
+  MX_USB_DEVICE_Init();
   /* USER CODE BEGIN scpi_task */
   // 当在 CubeMX 中 Generate 后，上面会有一条 `MX_USB_DEVICE_Init()` 调用，请手动删掉它
   char ch;                              // 用于存储从 USB 接收到的字符

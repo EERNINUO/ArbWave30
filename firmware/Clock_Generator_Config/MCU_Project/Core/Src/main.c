@@ -94,7 +94,7 @@ int main(void)
   HAL_GPIO_WritePin(C_RST_GPIO_Port, C_RST_Pin, GPIO_PIN_SET);
   HAL_Delay(10);
   CDCI6214_WriteConfig(&hi2c1, CDCI6214_I2C_ADDR<<1);
-  /* USER CODE END 2 */ 
+  /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
@@ -171,8 +171,7 @@ void Error_Handler(void)
   }
   /* USER CODE END Error_Handler_Debug */
 }
-
-#ifdef  USE_FULL_ASSERT
+#ifdef USE_FULL_ASSERT
 /**
   * @brief  Reports the name of the source file and the source line number
   *         where the assert_param error has occurred.
