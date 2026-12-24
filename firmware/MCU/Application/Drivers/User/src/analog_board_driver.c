@@ -11,6 +11,7 @@
  */
 
 // Assisted-by: GitHub Copilot - CRC 校验函数
+// Assisted-by: DeepSeek - 修复 #16（读操作置 WR 位）
 
 #include "analog_board_driver.h"
 #include <stdlib.h>
@@ -62,6 +63,7 @@ extern SPI_HandleTypeDef hspi1; // 声明SPI句柄
 // 寄存器地址计算宏
 #define REG_CH_BASE_ADDR(channel) ((channel == 1) ? CHANNEL1_BASE : CHANNEL2_BASE)
 #define REG_ADDR(base, offset) ((base) + (offset))
+#define REG_READ_BIT 0x80   // 地址 bit7：1 = 读操作（R/W#）
 
 #define spi_cs(x) \
 do { \
@@ -198,7 +200,7 @@ uint8_t analogBoard_readData(uint8_t address, uint16_t *data)
 	assert_param(data != NULL);
 
 	community_frame_t frame;
-	frame.address = address;
+	frame.address = (address & 0x7F) | REG_READ_BIT;   // 读操作必须置 bit7
 	frame.data = 0;
 	// 计算 CRC 时要排除CRC和ACK字段
 	frame.crc = crc8((uint8_t *)&frame, 3);
