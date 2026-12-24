@@ -10,6 +10,8 @@ To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/
 
 # ADR-002: V1.0/V2.0 仅采用远程控制，放弃本地人机交互
 
+> 注：本文中的 V1.0/V2.0/V3.0 为历史路线图阶段名，按现行版本约定对应交付包 v1.0.0/v2.0.0/v3.0.0。
+
 ## 状态
 已采纳 （2026-04-27）
 

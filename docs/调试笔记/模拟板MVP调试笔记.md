@@ -12,7 +12,7 @@ To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/
 
 ## 外观检查
 - **日期**：2026年6月13日
-- **硬件版本**：v0.1.0-mvp
+- **硬件版本**：模拟板 Rev A（MVP）
 - **测试目的**：检查是否存在 PCB 工艺缺陷；检查封装与实物是否匹配
 - **测试工具**：
     1. 数码显微镜

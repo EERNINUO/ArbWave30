@@ -2,6 +2,11 @@
 
 # FPGA 工程构建说明
 
+## 版本
+
+- 当前 FPGA 逻辑版本：`v0.1.0`，由只读寄存器 `SYS_VERSION`（地址 `0x04`）回读。`x.y.z` 按 3:4:4 编码：`{5'b0, x[2:0], y[3:0], z[3:0]}`，v0.1.0 对应 `0x0010`。常量在 `Application/src/register_block.v` 的 `FPGA_VER_MAJOR/MINOR/PATCH`。
+- 版本规则见 [`docs/版本约定.md`](../../docs/版本约定.md)。
+
 ## 工具链
 
 - Gowin EDA V1.9.12.01（或兼容版本）

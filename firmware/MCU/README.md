@@ -2,6 +2,11 @@
 
 # MCU 固件构建说明
 
+## 版本
+
+- 当前 MCU 固件版本：`v0.1.0`，定义在 `Application/Middlewares/User/scpi/scpi_def.h` 的 `VERSION` 宏，可通过 SCPI `*IDN?` 查询（第三字段）。
+- **v0.1.0 不发布预编译二进制**，仅提供源码；请按本说明补齐依赖后自行编译。版本规则见 [`docs/版本约定.md`](../../docs/版本约定.md)。
+
 ## 目录
 
 | 工程 | 说明 |

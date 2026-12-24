@@ -73,7 +73,7 @@ To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/
   - CMRR：由于组成电压跟随器的运放的失调电压大概率不同，导致 CMRR 下降。
 
 ## 决策
-由于模拟板 MVP 已经打板，**暂时采用方案二，选用 LMH6609 进行评估，若实际效果不佳，则在模拟板 v1.0 改用方案三**
+由于模拟板 MVP 已经打板，**暂时采用方案二，选用 LMH6609 进行评估，若实际效果不佳，则在模拟板 Rev B（下一版）改用方案三**
 
 ## 后果
 ### 正面影响

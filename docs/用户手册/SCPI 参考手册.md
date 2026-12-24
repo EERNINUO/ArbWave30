@@ -50,7 +50,7 @@ To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/
 **格式**：`*IDN?`
 **响应**：`<厂商>,<型号>,<固件版本>,<序列号>`
 **示例**：
-> `*IDN?` -> `EERNINUO,ArbWave30,V1.0.0,SN123456`
+> `*IDN?` -> `EERNINUO,ArbWave30,V0.1.0,SN123456`（第三字段为 MCU 固件版本，序列号仅作占位）
 > \# 注意：实际返回值可能因设备和固件版本而异。
 
 ### 3.2 `*RST` —— 设备复位
