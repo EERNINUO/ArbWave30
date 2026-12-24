@@ -7,10 +7,17 @@
 # ---- ST 厂商代码（CubeMX 生成）----
 **/Drivers/STM32F4xx_HAL_Driver/**   linguist-vendored
 **/Drivers/CMSIS/**                  linguist-vendored
+**/USB_DEVICE/**                     linguist-vendored
+**/usnd_cdc_if.c**                   -linguist-vendored
 
 # ---- 第三方中间件 ----
 **/Middlewares/Third_Party/**        linguist-vendored
 **/Middlewares/ST/**                 linguist-vendored
+
+# ---- CubeMX 生成文件 ----
+**/Core/**                            linguist-generated
+**/freertos.c**                       -linguist-generated
+**/stm32f4xx_it.c**                   -linguist-generated
 
 # ---- Keil 工程 / 启动文件 / CubeMX 生成 ----
 **/MDK-ARM/**                        linguist-generated linguist-vendored
@@ -18,6 +25,11 @@
 **/*.sct                             linguist-generated
 **/.mxproject                        linguist-generated
 **/RTE/**                            linguist-generated
+
+# 硬件调试与验证工程
+**/MCU_Test_Hardware/**              linguist-generated
+**/SCPI_Test/**                      linguist-generated
+**/Clock_Generator_Config/**         linguist-generated
 
 # ---- 文档 ----
 docs/**                              linguist-documentation
