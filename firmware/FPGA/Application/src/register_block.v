@@ -9,6 +9,7 @@
  * the Free Software Foundation, version 3 of the License.
  * ...
  */
+// Assisted-by: DeepSeek - 版本寄存器 SYS_VERSION
 
 module register_block(
     input                        sys_clk,
@@ -66,6 +67,12 @@ localparam  CHANNEL_ENABLE = 15;
 // ============================================
 wire [15:0] sys_id_l = 15'h4257;
 wire [15:0] sys_id_h = 15'h4152;
+// FPGA 逻辑版本 SYS_VERSION（只读，0x04）：[15:11] 保留 0，[10:8] MAJOR，[7:4] MINOR，[3:0] PATCH
+// 当前 v0.1.0 -> {5'b0, 3'd0, 4'd1, 4'd0} = 16'h0010
+localparam [2:0] FPGA_VER_MAJOR = 3'd0;
+localparam [3:0] FPGA_VER_MINOR = 4'd1;
+localparam [3:0] FPGA_VER_PATCH = 4'd0;
+wire [15:0] sys_version = {5'b0, FPGA_VER_MAJOR, FPGA_VER_MINOR, FPGA_VER_PATCH};
 reg [15:0] sys_ctrl_reg;        // [3]:UPDATE, [2]:DAC_CMD, [1]:CLOCK_SRC, [0]:SOFT_RST
 wire [15:0] sys_status = {15'b0, pll_lock};
 
@@ -302,6 +309,7 @@ always @(posedge sys_clk or negedge sys_rst_n) begin
             7'h01: data_out <= sys_id_h;               // SYS_ID_H (只读)
             7'h02: data_out <= sys_ctrl_reg;
             7'h03: data_out <= {15'b0, pll_lock};
+            7'h04: data_out <= sys_version;             // SYS_VERSION (只读)
             7'h10: data_out <= ch1_ctrl;
             7'h11: data_out <= ch1_freq_l;
             7'h12: data_out <= ch1_freq_m;

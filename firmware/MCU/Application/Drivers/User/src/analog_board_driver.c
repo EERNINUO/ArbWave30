@@ -33,6 +33,7 @@ extern SPI_HandleTypeDef hspi1; // 声明SPI句柄
 #define SYS_ID_H 0x01
 #define SYS_CTRL 0x02
 #define SYS_STATUS 0x03
+#define SYS_VERSION 0x04   // FPGA 逻辑版本，只读，3:4:4（见 docs/软件设计文档.md）
 
 // 模拟板通道控制寄存器地址偏移量
 #define CHx_CTRL 0x00

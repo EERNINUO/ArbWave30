@@ -133,6 +133,11 @@ initial begin
     # 50;
     reg_read(7'h03);
     $display("reg_read(7'h03) = %h", data_out);
+
+    // SYS_VERSION (3:4:4)：v0.1.0 -> 0x0010
+    reg_read(7'h04);
+    # 20;
+    $display("reg_read(7'h04) = %h (expect 0010)", data_out);
     $stop;
 end
 
