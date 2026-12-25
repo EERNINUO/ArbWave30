@@ -26,8 +26,6 @@ desktop.ini
 *.kicad_pcb-backup
 *.kicad_sch-bak
 fp-info-cache
-fp-lib-table
-sym-lib-table
 *.net
 *.xml.rej
 *.kicad_prl

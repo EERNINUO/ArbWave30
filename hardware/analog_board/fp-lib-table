@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "ArbWave30_lib")(type "KiCad")(uri "${KIPRJMOD}/ArbWave30_lib.pretty")(options "")(descr "ArbWave30 analog board custom footprints"))
+)
