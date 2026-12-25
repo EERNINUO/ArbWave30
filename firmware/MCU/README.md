@@ -15,7 +15,8 @@
 | `SCPI_Test/` | SCPI 解析移植验证工程 |
 | `MCU_Test_Hardware/min_system_test/` | 最小系统测试 |
 | `MCU_Test_Hardware/analog_hardware_test/` | 模拟板硬件测试 |
-| `Clock_Generator_Config/MCU_Project/` | CDCI6214 时钟发生器配置 |
+
+> CDCI6214 时钟配置例程已移至 [`tools/clock_config/`](../../tools/clock_config/)，不属于 MCU 主固件；配置说明见 [`docs/时钟配置说明.md`](../../docs/时钟配置说明.md)。
 
 ## 构建前必须补齐：STM32 USB Device Library
 

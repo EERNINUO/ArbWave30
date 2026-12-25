@@ -10,10 +10,14 @@
 |------|------|--------|
 | STM32F4xx HAL Driver | `firmware/MCU/*/Drivers/STM32F4xx_HAL_Driver/` | BSD-3-Clause |
 | CMSIS Core / Device | `firmware/MCU/*/Drivers/CMSIS/` | Apache-2.0 |
+| STM32F4xx HAL Driver（时钟配置工具） | `tools/clock_config/Drivers/STM32F4xx_HAL_Driver/` | BSD-3-Clause |
+| CMSIS Core / Device（时钟配置工具） | `tools/clock_config/Drivers/CMSIS/` | Apache-2.0 |
 | FreeRTOS Kernel | `firmware/MCU/*/Middlewares/Third_Party/FreeRTOS/` | MIT |
 | scpi-parser | `firmware/MCU/*/Middlewares/Third_Party/scpi-parser/` | BSD-2-Clause |
 
 > `firmware/MCU/*/Drivers/CMSIS/DSP` 与 `CMSIS/NN` 当前未参与编译，后续清理。
+>
+> `tools/clock_config/` 是 CubeMX 生成的 CDCI6214 时钟配置调试工具工程（不属于主固件），其 `Drivers/` 下的 ST/CMSIS 代码同样按各自原许可证分发。
 
 ## 不随仓库分发
 

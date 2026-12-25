@@ -12,6 +12,7 @@
 | `hardware/` | 原理图、PCB、BOM、封装库 | CERN Open Hardware Licence v2 – Strongly Reciprocal | `CERN-OHL-S-2.0` |
 | `docs/` | 设计文档、笔记、用户手册、图片 | CC BY-SA 4.0 | `CC-BY-SA-4.0` |
 | `scripts/` | 自动化测试脚本 | GNU GPL v3.0 only | `GPL-3.0-only` |
+| `tools/` | 调试与辅助工具（含时钟配置例程；不含预编译二进制） | GNU GPL v3.0 only | `GPL-3.0-only` |
 
 许可证全文见根目录 `LICENSE`、`hardware/LICENSE`、`docs/LICENSE`。
 

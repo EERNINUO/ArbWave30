@@ -29,7 +29,7 @@
 # 硬件调试与验证工程
 **/MCU_Test_Hardware/**              linguist-generated
 **/SCPI_Test/**                      linguist-generated
-**/Clock_Generator_Config/**         linguist-generated
+tools/clock_config/**                linguist-generated
 
 # ---- 文档 ----
 docs/**                              linguist-documentation
