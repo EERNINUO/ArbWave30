@@ -31,23 +31,25 @@
 
 ### 获取方式
 
-在本仓库根目录执行：
+需要补库的工程有两个：`Application/` 与 `SCPI_Test/`。请从 ST 官方获取 STM32CubeF4（在 STM32CubeMX 的 *Help → Manage Embedded Software Packages* 中安装），然后任选一种方式：
 
-```powershell
-# 方式 A：本机已有 STM32CubeF4 包
-.\scripts\fetch_st_usb.ps1 -CubeRoot C:\STM32Cube\STM32Cube_FW_F4_V1.28.0
+**方式 A：从 STM32CubeF4 包直接复制（推荐，不改动现有工程）**
 
-# 方式 B：从 ST 官方 GitHub 稀疏克隆
-.\scripts\fetch_st_usb.ps1 -Download
-```
+STM32CubeF4 包中已包含 `Middlewares/ST/STM32_USB_Device_Library/`，将其整个目录复制到：
 
-脚本会把库复制到：
+- `firmware/MCU/Application/Middlewares/ST/STM32_USB_Device_Library/`
+- `firmware/MCU/SCPI_Test/Middlewares/ST/STM32_USB_Device_Library/`
 
-- `firmware/MCU/Application/Middlewares/ST/`
-- `firmware/MCU/SCPI_Test/Middlewares/ST/`
+该目录已在 `.gitignore` 中，请勿提交。
+
+**方式 B：用 STM32CubeMX 重新生成**
+
+用 STM32CubeMX 打开 `Application/ArbWave30.ioc` 与 `SCPI_Test/SCPI_Test.ioc`（两个工程都已启用 `USB_DEVICE` 中间件的 `USB_DEVICE_CDC_FS`），确认配置后执行 **Generate Code**，CubeMX 会在 `Middlewares/ST/` 下生成 `STM32_USB_Device_Library`。
+
+> 注意：CubeMX 重新生成可能重写 `.uvprojx`、RTE 配置以及 HAL/FreeRTOS/USB 生成文件；手工修改在 USER CODE 区之外的部分、以及 Keil 工程中自定义的分组/文件需要自行恢复。建议先备份，或仅将 CubeMX 生成的 `Middlewares/ST/STM32_USB_Device_Library/` 复制回现有工程，再用 Keil 编译验证。
 
 `ArbWave30.uvprojx` 与 `SCPI_Test.uvprojx` 的包含路径已按上述位置配置，补齐后可直接用 Keil 打开。
 
 ### 后续工作
 
-计划迁移到 **TinyUSB**（MIT），以消除上述许可冲突，并摆脱对 Keil 的依赖（配合迁移到 GCC 工具链）。迁移完成后，本文件与 `scripts/fetch_st_usb.ps1` 一并删除。
+计划迁移到 **TinyUSB**（MIT），以消除上述许可冲突，并摆脱对 Keil 的依赖（配合迁移到 GCC 工具链）。

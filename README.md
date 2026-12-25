@@ -183,8 +183,7 @@ ArbWave30/
 │   └── clock_config/            # CDCI6214 配置例程（STM32F411 + I2C）
 ├── scripts/                     # 测试与辅助脚本（GPL-3.0-only）
 │   ├── test_filter/             # 滤波器测试（PyVISA）
-│   ├── test_diff_to_single/     # 差分转单端测试
-│   └── fetch_st_usb.ps1         # 获取 ST USB 库（不入库）
+│   └── test_diff_to_single/     # 差分转单端测试
 ├── LICENSE                      # 固件 GPL-3.0（分层说明见 LICENSING.md）
 ├── LICENSING.md                 # 分目录许可证说明
 ├── NOTICE.md                    # 第三方组件与出处
@@ -199,7 +198,7 @@ ArbWave30/
 > 项目处于 **v0.1.0（最小可行产品，MVP）发布准备阶段，未来版本会出现破坏兼容性的变更**。v0.1.0 计划提供：
 > - 打样 PCB 的 Gerber 文件及 BOM
 > - FPGA 比特流烧录方法（通过 JTAG 加载）
-> - 固件编译与升级步骤（**MCU 固件 v0.1.0 仅发布源码，不提供预编译二进制**；构建前需按 `firmware/MCU/README.md` 获取 ST USB 库，FPGA 需按 `firmware/FPGA/README.md` 重新生成 IP）
+> - 固件编译与升级步骤（**MCU 固件 v0.1.0 仅发布源码，不提供预编译二进制**；构建前需按 `firmware/MCU/README.md` 从 STM32CubeF4 包复制或用 CubeMX 生成 ST USB 库，FPGA 需按 `firmware/FPGA/README.md` 重新生成 IP）
 > - CDCI6214 时钟配置需单独进行（主固件不含此功能），见 `docs/时钟配置说明.md` 与 `tools/clock_config/`
 
 当前你可以浏览 `docs/` 中的设计文档，了解详细的技术规格和设计思路；

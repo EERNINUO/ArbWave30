@@ -23,7 +23,7 @@
 以下第三方内容**不随本仓库分发**，需自行从原厂获取：
 
 - 高云 Gowin IP 生成物（DDS / rPLL / OSC / FIFO，版权归高云半导体），仓库仅保留 `.ipc` 配置，用 Gowin IP Generator 重新生成，见 [firmware/FPGA/README.md](firmware/FPGA/README.md)；
-- ST STM32 USB Device Library（SLA0044，与 GPL-3.0 不兼容），用 `scripts/fetch_st_usb.ps1` 获取，见 [firmware/MCU/README.md](firmware/MCU/README.md)。
+- ST STM32 USB Device Library（SLA0044，与 GPL-3.0 不兼容），请从 ST 官方 STM32CubeF4 包复制到工程（或用 STM32CubeMX 重新生成），见 [firmware/MCU/README.md](firmware/MCU/README.md)。
 
 ## 商标
 
