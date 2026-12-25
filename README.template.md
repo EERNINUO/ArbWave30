@@ -46,6 +46,7 @@
 | MCU 固件 | `v0.1.0` | 源码 `scpi_def.h` 的 `VERSION`，可通过 `*IDN?` 查询；v0.1.0 不发布预编译二进制 |
 | FPGA 逻辑 | `v0.1.0` | 只读寄存器 `SYS_VERSION`（地址 `0x04`），`x.y.z` 按 3:4:4 编码（v0.1.0 = `0x0010`） |
 | 硬件 | 模拟板 `Rev A` / 控制板 `Rev A` | 两块板卡各自独立编号（Rev） |
+| 时钟配置（CDCI6214） | `v0.1.0` | 独立 SemVer，与模拟板 `Rev A` 配套；不属于主固件，经 IIC 配置排针由 `tools/clock_config/` 写入 |
 
 完整约定见 [`docs/版本约定.md`](docs/版本约定.md)。
 
@@ -144,6 +145,7 @@
 - 当前版本方波有约 13.5% 的过冲，为滤波器群延时特性所致，后续将通过优化滤波器设计解决。
 - 当前版本在运行一段时间后，在输出 25 MHz 以上正弦波时，有概率出现固定大小/方向的偏置抖动，怀疑是 FPGA 发热导致时序漂移，后续将通过优化 FPGA 时序约束和增加散热解决。
 - 当前分板设计会导致成品过长过细（约 225mm x 90mm），后续将调整分板方案，分为电源板、模拟板、控制板。
+- 当前使用的 10 MHz TCXO（8132S-10.000NQ33DTL）输出压摆率不满足 CDCI6214 的 CMOS 输入要求，目前将 TCXO 输出经交流耦合接入 CDCI6214 差分输入（交流差分模式）作为临时替代方案；后续模拟板版本需要增加时钟缓冲器/整形电路后再接 CMOS 输入。
 
 ## 🧱 仓库结构
 ```text
@@ -156,12 +158,14 @@ ArbWave30/
 │   ├── 调试笔记/                 # 实板调试记录
 │   ├── 用户手册/                 # SCPI 参考手册、操作手册
 │   ├── pic/                     # 文档图片
+│   ├── 时钟配置说明.md           # CDCI6214 配置与寄存器大小端说明
 │   ├── 硬件架构文档.md
 │   ├── 软件设计文档.md
 │   ├── 项目技术规格书.md
 │   └── LICENSE                  # CC-BY-SA-4.0
 ├── hardware/                    # 原理图 / PCB / BOM（CERN-OHL-S-2.0）
 │   ├── analog_board/            # 模拟板 KiCad 工程
+│   │   └── clock/               # CDCI6214 TICS Pro 工程与寄存器导出（配置 v0.1.0）
 │   ├── control_board/           # 控制板 KiCad 工程
 │   └── LICENSE                  # CERN-OHL-S-2.0
 ├── firmware/                    # 固件与 FPGA 逻辑（GPL-3.0-only）
@@ -169,12 +173,13 @@ ArbWave30/
 │   │   ├── Application/         # DDS / SPI 从机 / 寄存器组 / DAC 接口
 │   │   ├── FPGA_Test_Hardware/  # 时钟与硬件测试
 │   │   └── README.md            # 构建说明（IP 需重新生成）
-│   ├── MCU/                     # C
-│   │   ├── Application/         # 主固件（SCPI / USB CDC / FreeRTOS）
-│   │   ├── MCU_Test_Hardware/   # 最小系统、模拟板测试
-│   │   ├── SCPI_Test/           # SCPI 解析验证
-│   │   └── README.md            # 构建说明（ST USB 库需自行获取）
-│   └── Clock_Generator_Config/  # CDCI6214 配置
+│   └── MCU/                     # C
+│       ├── Application/         # 主固件（SCPI / USB CDC / FreeRTOS）
+│       ├── MCU_Test_Hardware/   # 最小系统、模拟板测试
+│       ├── SCPI_Test/           # SCPI 解析验证
+│       └── README.md            # 构建说明（ST USB 库需自行获取）
+├── tools/                       # 调试/辅助工具（GPL-3.0-only，非主固件）
+│   └── clock_config/            # CDCI6214 配置例程（STM32F411 + I2C）
 ├── scripts/                     # 测试与辅助脚本（GPL-3.0-only）
 │   ├── test_filter/             # 滤波器测试（PyVISA）
 │   ├── test_diff_to_single/     # 差分转单端测试
@@ -194,6 +199,7 @@ ArbWave30/
 > - 打样 PCB 的 Gerber 文件及 BOM
 > - FPGA 比特流烧录方法（通过 JTAG 加载）
 > - 固件编译与升级步骤（**MCU 固件 v0.1.0 仅发布源码，不提供预编译二进制**；构建前需按 `firmware/MCU/README.md` 获取 ST USB 库，FPGA 需按 `firmware/FPGA/README.md` 重新生成 IP）
+> - CDCI6214 时钟配置需单独进行（主固件不含此功能），见 `docs/时钟配置说明.md` 与 `tools/clock_config/`
 
 当前你可以浏览 `docs/` 中的设计文档，了解详细的技术规格和设计思路；
 或查看 `hardware/` 中的原理图和 PCB 设计文件与 `firmware/` 中的代码框架，了解硬件与软件的构成，并提出您的宝贵意见。
@@ -220,7 +226,7 @@ inst.write_termination = '\n'  # 发送时自动追加换行符
 # 4. 现在你可以像用 USBTMC 仪器一样使用 query
 print(inst.query('*IDN?'))
 inst.write('SOUR:FREQ 1000')
-inst.write('SOUR:STAT ON')
+inst.write('OUTP:STAT ON')
 
 # 5. 查询
 freq = inst.query('SOUR:FREQ?')
