@@ -2,7 +2,7 @@
 
 # CDCI6214 时钟配置例程
 
-本工程是用于通过 I2C 配置模拟板时钟发生器 CDCI6214 的独立调试工具，**不是 ArbWave30 主 MCU 固件的一部分**，也不烧录到控制板主 MCU；运行在独立的 STM32F411CEU6 配置板上。仓库不提供预编译二进制，需自行编译烧录。调试时推荐优先使用 TI **USB2ANY + TICS Pro** 直接读写；本工程是另一条独立写入路径（两者任选其一，见 [`docs/时钟配置说明.md`](../../docs/时钟配置说明.md)）。
+本工程是用于通过 I2C 配置模拟板时钟发生器 CDCI6214 的独立调试工具，**不是 ArbWave30 主 MCU 固件的一部分**，也不烧录到控制板主 MCU；运行在独立的 STM32F411CEU6 配置板上。仓库只保存源码、不保存预编译二进制，需自行编译烧录（如 GitHub Release 提供二进制附件，以附件为准）。调试时推荐优先使用 TI **USB2ANY + TICS Pro** 直接读写；本工程是另一条独立写入路径（两者任选其一，见 [`docs/时钟配置说明.md`](../../docs/时钟配置说明.md)）。
 
 ## 工程信息
 
@@ -25,7 +25,7 @@
 1. 用 Keil MDK-ARM 5.41 打开 `MDK-ARM/Clock_config.uvprojx`，在 Options for Target 中选择 ST-Link Debugger（SWD），编译并烧录到独立的 STM32F411CEU6 配置板。
 2. 断电接线：配置板 `PA0`（C_RST）→ 模拟板 J3-1（RESET_N）；`PB6`（I2C1_SCL）→ J3-2（SCL）；`PB7`（I2C1_SDA）→ J3-3（SDA）；`GND` → J3-4（GND）。模拟板需由控制板/板间连接器正常上电，配置板与模拟板共地；J3 没有 3.3V 电源脚。
 3. 上电运行；例程先拉低 PA0 10 ms 复位 CDCI6214，再释放 10 ms，然后通过 I2C1（10 kHz）写入全部寄存器（R68→R0，R0 bit4 触发校准）。
-4. 验证时钟输出（`TODO(补充实测步骤)`）；如果未把配置写入芯片 EEPROM，重新上电后需重新运行例程，主固件不会自动配置时钟芯片。
+4. 验证时钟输出：使用示波器测量输出时钟；PLL 锁定状态可通过 TICS Pro 配置 GPIO 输出确认，但该方式在实际调试中较难用，调试仍建议优先 USB2ANY + TICS Pro。如果未把配置写入芯片 EEPROM，重新上电后需重新运行例程，主固件不会自动配置时钟芯片。
 5. 修改时钟配置或改用 USB2ANY + TICS Pro 调试时，请先查阅 [`docs/时钟配置说明.md`](../../docs/时钟配置说明.md) 的 TICS Pro 流程与**寄存器大小端**说明，并同步版本号；`ArbWave30.tcs` 与 `HexRegisterValues.txt` 位于 [`hardware/analog_board/clock/`](../../hardware/analog_board/clock/README.md)。
 
 ## 版本与许可

@@ -35,7 +35,8 @@ fp-info-cache
 # 立创EDA 导出临时文件
 *.eprj
 *.epro
-# Gerber 输出
+# Gerber 输出（各板卡设计目录下的 .gerber/ 不纳入 Git，随 Release 附件发布）
+.gerber/
 *.gbr
 *.drl
 *.gbl

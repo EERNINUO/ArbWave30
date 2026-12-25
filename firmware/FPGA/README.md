@@ -51,7 +51,7 @@
 
 ## 烧录
 
-验证工具链：Gowin EDA 商业版 V1.9.12.01、Gowin USB Cable（JTAG）；器件 GW2AR-LV18EQ144C8/I7（工程中为 GW2AR-18C / gw2ar18c-004）。仓库不包含 IP 生成物和比特流（`impl/`、`*.fs` 被忽略），需先按上文重新生成 IP。
+验证工具链：Gowin EDA 商业版 V1.9.12.01、Gowin USB Cable（JTAG）；器件 GW2AR-LV18EQ144C8/I7（工程中为 GW2AR-18C / gw2ar18c-004）。仓库不包含 IP 生成物和比特流（`impl/`、`*.fs` 被忽略）；预编译比特流随 GitHub Release 附件发布（如有），本地构建需先按上文重新生成 IP。
 
 1. **生成比特流**：打开 `Application/ArbWave30.gprj`，依次执行 Process → Synthesize → Place & Route → Generate Bitstream，成功后在 `Application/impl/pnr/ArbWave30.fs` 生成比特流。
 2. **连接下载器**：Gowin USB Cable 接 PC，JTAG 端接模拟板 J1（2×5 2.54mm）；目标板需正常上电并与下载器共地。J1 引脚（当前 PCB 网络）：1=TCK、2=TDI、3=TDO、4=NC、5=TMS、6=GND、7=NC、8=经 R12 上拉到 3.3V、9=NC、10=GND。

@@ -43,10 +43,10 @@
 | 对象 | 当前版本 | 说明 |
 |------|----------|------|
 | 交付包 | `v0.1.0` | SemVer；GitHub tag / Release 使用该版本 |
-| MCU 固件 | `v0.1.0` | 源码 `scpi_def.h` 的 `VERSION`，可通过 `*IDN?` 查询；v0.1.0 不发布预编译二进制 |
+| MCU 固件 | `v0.1.0` | 源码 `scpi_def.h` 的 `VERSION`，可通过 `*IDN?` 查询；仓库只保存源码，二进制随 Release 附件发布 |
 | FPGA 逻辑 | `v0.1.0` | 只读寄存器 `SYS_VERSION`（地址 `0x04`），`x.y.z` 按 3:4:4 编码（v0.1.0 = `0x0010`） |
 | 硬件 | 模拟板 `Rev A` / 控制板 `Rev A` | 两块板卡各自独立编号（Rev） |
-| 时钟配置（CDCI6214） | `v0.1.0` | 独立 SemVer，与模拟板 `Rev A` 配套；不属于主固件，经 IIC 配置排针由 `tools/clock_config/` 写入 |
+| 时钟配置（CDCI6214） | `v0.1.0` | 独立 SemVer，与模拟板 `Rev A` 配套；不属于主固件，经 IIC 配置排针由 USB2ANY + TICS Pro（推荐调试）或 `tools/clock_config/` 写入 |
 
 完整约定见 [`docs/版本约定.md`](docs/版本约定.md)。
 
@@ -165,8 +165,10 @@ ArbWave30/
 │   └── LICENSE                  # CC-BY-SA-4.0
 ├── hardware/                    # 原理图 / PCB / BOM（CERN-OHL-S-2.0）
 │   ├── analog_board/            # 模拟板 KiCad 工程
+│   │   ├── .gerber/             # Gerber/钻孔输出（不入库，随 Release 附件发布）
 │   │   └── clock/               # CDCI6214 TICS Pro 工程与寄存器导出（配置 v0.1.0）
 │   ├── control_board/           # 控制板 KiCad 工程
+│   │   └── .gerber/             # Gerber/钻孔输出（不入库，随 Release 附件发布）
 │   └── LICENSE                  # CERN-OHL-S-2.0
 ├── firmware/                    # 固件与 FPGA 逻辑（GPL-3.0-only）
 │   ├── FPGA/                    # Verilog
@@ -194,11 +196,12 @@ ArbWave30/
 
 ## 🚀 快速开始
 
-> 项目处于 **v0.1.0（最小可行产品，MVP）发布准备阶段，未来版本会出现破坏兼容性的变更**。v0.1.0 计划提供：
-> - 打样 PCB 的 Gerber 文件及 BOM
-> - FPGA 比特流烧录方法（通过 JTAG 加载）
-> - 固件编译与升级步骤（**MCU 固件 v0.1.0 仅发布源码，不提供预编译二进制**；构建前需按 `firmware/MCU/README.md` 从 STM32CubeF4 包复制或用 CubeMX 生成 ST USB 库，FPGA 需按 `firmware/FPGA/README.md` 重新生成 IP）
-> - CDCI6214 时钟配置需单独进行（主固件不含此功能），见 `docs/时钟配置说明.md` 与 `tools/clock_config/`
+> 项目处于 **v0.1.0（最小可行产品，MVP）发布准备阶段，未来版本会出现破坏兼容性的变更**。v0.1.0 发布内容：
+> - PCB 的 Gerber/钻孔文件与 BOM 随 GitHub Release 附件提供；Gerber 生成于各板卡目录的 `.gerber/`（不纳入 Git）
+> - 固件/FPGA 的二进制构建产物不提交到仓库，随 GitHub Release 附件提供；也可按下方说明自行构建
+> - 构建与烧录步骤见 `docs/用户手册/用户操作手册.md`、`firmware/MCU/README.md`、`firmware/FPGA/README.md`；构建前需补齐 ST USB Device Library（`firmware/MCU/README.md`），FPGA 需重新生成 IP（`firmware/FPGA/README.md`）
+> - CDCI6214 时钟配置需单独进行（主固件不含此功能），见 `docs/时钟配置说明.md` 与 `tools/clock_config/`；调试推荐 USB2ANY + TICS Pro
+> - BOM 采购提示：模拟板 U1（GW2AR-LV18EQ144C8/I7）立创商城无匹配，需通过其他渠道采购；HS2/HS4 散热片仅有立创编号 C4649，无厂商型号/MPN，请按规格确认
 
 当前你可以浏览 `docs/` 中的设计文档，了解详细的技术规格和设计思路；
 或查看 `hardware/` 中的原理图和 PCB 设计文件与 `firmware/` 中的代码框架，了解硬件与软件的构成，并提出您的宝贵意见。
@@ -234,7 +237,7 @@ print(f"Freq: {freq}")
 inst.close()
 ```
 
-完整命令集参见 [docs/SCPI_reference.md](</docs/用户手册/SCPI 参考手册.md>)。
+完整命令集参见 [SCPI 参考手册](</docs/用户手册/SCPI 参考手册.md>)。
 
 ## 🧪 自动化测试
 测试脚本位于 `scripts/`（持续更新中），使用 PyVISA 与设备通信。你可以运行对应的脚本进行自动化测试，或者根据你的需求，参考这些脚本自行编写测试用例。
