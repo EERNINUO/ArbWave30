@@ -1795,8 +1795,8 @@
 		(uuid "c5317880-2bf4-40f1-afb9-cec8b4b7c483")
 	)
 	(no_connect
-		(at 144.78 90.17)
-		(uuid "dccc9c32-495c-4f5d-8016-dacac55b71d6")
+		(at 144.78 87.63)
+		(uuid "d0dd582f-ff07-4522-924b-3e1a5419cc7e")
 	)
 	(wire
 		(pts
@@ -1820,7 +1820,7 @@
 	)
 	(wire
 		(pts
-			(xy 132.08 87.63) (xy 144.78 87.63)
+			(xy 132.08 90.17) (xy 144.78 90.17)
 		)
 		(stroke
 			(width 0)
@@ -2399,7 +2399,7 @@
 		(uuid "7c22b35f-811c-4b32-8178-25892e866319")
 	)
 	(label "XIN"
-		(at 132.08 87.63 0)
+		(at 132.08 90.17 0)
 		(effects
 			(font
 				(size 1.27 1.27)

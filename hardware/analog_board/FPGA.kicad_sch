@@ -5092,7 +5092,7 @@
 	)
 	(wire
 		(pts
-			(xy 217.17 54.61) (xy 248.92 54.61)
+			(xy 217.17 54.61) (xy 218.44 54.61)
 		)
 		(stroke
 			(width 0)
@@ -5762,6 +5762,16 @@
 	)
 	(wire
 		(pts
+			(xy 226.06 54.61) (xy 248.92 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fb90c6dc-dd86-487f-9f72-b8cb821c9b6f")
+	)
+	(wire
+		(pts
 			(xy 226.06 59.69) (xy 248.92 59.69)
 		)
 		(stroke
@@ -5931,7 +5941,7 @@
 		(uuid "68ae2985-cf2b-47c4-a339-2c1802d448bf")
 	)
 	(label "DAC_SPI.DAC_SPI_CS"
-		(at 218.44 54.61 0)
+		(at 226.06 54.61 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7127,7 +7137,7 @@
 		(dnp no)
 		(uuid "3185adb1-0a39-452c-a0ca-b0e7ad92b4bf")
 		(property "Reference" "R59"
-			(at 220.218 63.5 90)
+			(at 220.218 66.294 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7137,7 +7147,7 @@
 			)
 		)
 		(property "Value" "22R"
-			(at 224.282 63.5 90)
+			(at 224.282 66.294 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10290,6 +10300,85 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 222.25 54.61 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7f0ec50d-22fe-4409-975e-83e364c976db")
+		(property "Reference" "R61"
+			(at 220.218 64.008 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "22R"
+			(at 224.282 64.008 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 222.25 52.832 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 222.25 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 222.25 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e5e2d5ce-7bff-4475-b48b-291377594dce")
+		)
+		(pin "2"
+			(uuid "ef15a596-bfcf-40d7-9e50-de9dabd8c3a0")
+		)
+		(instances
+			(project "analog_board"
+				(path "/ca4be128-f2cd-4bef-b262-ed123f9c630d/d9f08d55-2717-45b0-9647-8abc998ce9bc"
+					(reference "R61")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R_Pack04")
 		(at 139.7 123.19 90)
 		(mirror x)
@@ -10477,7 +10566,7 @@
 		(dnp no)
 		(uuid "94e0c097-92f1-4fff-aa06-3a175085b617")
 		(property "Reference" "R60"
-			(at 219.964 65.278 90)
+			(at 220.218 68.072 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10487,7 +10576,7 @@
 			)
 		)
 		(property "Value" "22R"
-			(at 224.028 65.278 90)
+			(at 224.282 68.072 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
