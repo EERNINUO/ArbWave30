@@ -2,13 +2,14 @@
 
 # CDCI6214 时钟配置例程
 
-本工程是用于通过 I2C 配置模拟板时钟发生器 CDCI6214 的独立调试工具，**不是 ArbWave30 主 MCU 固件的一部分**；仓库不提供预编译二进制，需自行编译烧录。
+本工程是用于通过 I2C 配置模拟板时钟发生器 CDCI6214 的独立调试工具，**不是 ArbWave30 主 MCU 固件的一部分**，也不烧录到控制板主 MCU；运行在独立的 STM32F411CEU6 配置板上。仓库不提供预编译二进制，需自行编译烧录。调试时推荐优先使用 TI **USB2ANY + TICS Pro** 直接读写；本工程是另一条独立写入路径（两者任选其一，见 [`docs/时钟配置说明.md`](../../docs/时钟配置说明.md)）。
 
 ## 工程信息
 
-- **目标 MCU**：STM32F411CEU6（CubeMX 工程 `Clock_config.ioc`，Keil MDK 工程 `MDK-ARM/Clock_config.uvprojx`）
+- **目标 MCU**：STM32F411CEU6（CubeMX 工程 `Clock_config.ioc`，Keil MDK 工程 `MDK-ARM/Clock_config.uvprojx`；测试环境 Keil MDK-ARM 5.41 + ST-Link V2）
 - **接口**：I2C1（`PB6` = SCL、`PB7` = SDA，`i2c.c` 配置速率 10 kHz）；CDCI6214 I2C 7 位地址 `0x74`（HAL 传 `0x74 << 1 = 0xE8`）
 - **复位线**：`C_RST` = `PA0`（拉低 10 ms 后释放，10 ms 后写入配置）
+- **模拟板配置排针 J3（1×4 2.54mm，3.3V I2C）**：1=RESET_N、2=SCL、3=SDA、4=GND；板上 RESET_N/SCL/SDA 分别经 4.7kΩ 上拉到时钟 VDD，J3 没有电源引脚，模拟板必须正常上电，配置板与模拟板共地
 - **配置入口**：`Core/Src/main.c` 中延时复位后调用 `CDCI6214_WriteConfig(&hi2c1, CDCI6214_I2C_ADDR << 1)`
 
 ## 核心文件
@@ -21,10 +22,11 @@
 
 ## 使用步骤
 
-1. 用 Keil MDK 打开 `MDK-ARM/Clock_config.uvprojx`，编译并烧录到配置用的 STM32F411 板。
-2. 按模拟板引出的 IIC 配置排针接线（共地、3.3V 电平，具体引脚以原理图/丝印为准），上电运行；例程复位 CDCI6214 后写入全部寄存器。
-3. 上电验证时钟输出（`TODO(补充实测步骤)`）。
-4. 修改时钟配置时，请先查阅 [`docs/时钟配置说明.md`](../../docs/时钟配置说明.md) 的 TICS Pro 流程与**寄存器大小端**说明，并同步版本号；`ArbWave30.tcs` 与 `HexRegisterValues.txt` 位于 [`hardware/analog_board/clock/`](../../hardware/analog_board/clock/README.md)。
+1. 用 Keil MDK-ARM 5.41 打开 `MDK-ARM/Clock_config.uvprojx`，在 Options for Target 中选择 ST-Link Debugger（SWD），编译并烧录到独立的 STM32F411CEU6 配置板。
+2. 断电接线：配置板 `PA0`（C_RST）→ 模拟板 J3-1（RESET_N）；`PB6`（I2C1_SCL）→ J3-2（SCL）；`PB7`（I2C1_SDA）→ J3-3（SDA）；`GND` → J3-4（GND）。模拟板需由控制板/板间连接器正常上电，配置板与模拟板共地；J3 没有 3.3V 电源脚。
+3. 上电运行；例程先拉低 PA0 10 ms 复位 CDCI6214，再释放 10 ms，然后通过 I2C1（10 kHz）写入全部寄存器（R68→R0，R0 bit4 触发校准）。
+4. 验证时钟输出（`TODO(补充实测步骤)`）；如果未把配置写入芯片 EEPROM，重新上电后需重新运行例程，主固件不会自动配置时钟芯片。
+5. 修改时钟配置或改用 USB2ANY + TICS Pro 调试时，请先查阅 [`docs/时钟配置说明.md`](../../docs/时钟配置说明.md) 的 TICS Pro 流程与**寄存器大小端**说明，并同步版本号；`ArbWave30.tcs` 与 `HexRegisterValues.txt` 位于 [`hardware/analog_board/clock/`](../../hardware/analog_board/clock/README.md)。
 
 ## 版本与许可
 

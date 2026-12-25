@@ -51,4 +51,11 @@
 
 ## 烧录
 
-综合 → 布局布线 → 生成比特流，通过 JTAG 烧录到外部 SPI Flash。用户侧操作步骤见 `docs/用户手册/`（待补充）。
+验证工具链：Gowin EDA 商业版 V1.9.12.01、Gowin USB Cable（JTAG）；器件 GW2AR-LV18EQ144C8/I7（工程中为 GW2AR-18C / gw2ar18c-004）。仓库不包含 IP 生成物和比特流（`impl/`、`*.fs` 被忽略），需先按上文重新生成 IP。
+
+1. **生成比特流**：打开 `Application/ArbWave30.gprj`，依次执行 Process → Synthesize → Place & Route → Generate Bitstream，成功后在 `Application/impl/pnr/ArbWave30.fs` 生成比特流。
+2. **连接下载器**：Gowin USB Cable 接 PC，JTAG 端接模拟板 J1（2×5 2.54mm）；目标板需正常上电并与下载器共地。J1 引脚（当前 PCB 网络）：1=TCK、2=TDI、3=TDO、4=NC、5=TMS、6=GND、7=NC、8=经 R12 上拉到 3.3V、9=NC、10=GND。
+3. **烧录外部 SPI Flash**：打开 Tools → Programmer，选择电缆 Gowin USB Cable 和器件 GW2AR-18C；选中器件行 → Edit → Configure Device：Access Mode = `External Flash Mode`，Operation = `exFlash Erase, Program, Verify`，外部 Flash Device = `GD25Q32ESIG`（或兼容的 GD25Q32 / 32Mbit SPI Flash），Start Address = `0x000000`，Programming File 选择 `impl/pnr/ArbWave30.fs`，Save 后执行 Program/Configure 并等待校验成功。
+4. **重启验证**：重新上电（或复位 FPGA 配置），让 FPGA 从外部 SPI Flash 加载；正常启动后按用户手册检查指示灯与 `*IDN?`。**SRAM Program 仅用于临时调试，掉电丢失；正常使用必须烧录到外部 Flash。**
+
+完整接线和操作步骤见 [用户操作手册 §7.2](../../docs/用户手册/用户操作手册.md)。

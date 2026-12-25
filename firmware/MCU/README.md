@@ -7,6 +7,14 @@
 - 当前 MCU 固件版本：`v0.1.0`，定义在 `Application/Middlewares/User/scpi/scpi_def.h` 的 `VERSION` 宏，可通过 SCPI `*IDN?` 查询（第三字段）。
 - **v0.1.0 不发布预编译二进制**，仅提供源码；请按本说明补齐依赖后自行编译。版本规则见 [`docs/版本约定.md`](../../docs/版本约定.md)。
 
+## 构建与烧录环境
+
+- STM32CubeMX：6.19.0（可选，用于补齐或重新生成 STM32 USB Device Library）。
+- Keil MDK-ARM：5.41；目标 `ArbWave30`，器件 `STM32F411CEUx`（实际芯片 STM32F411CEU6），工程引用 `Keil.STM32F4xx_DFP.3.0.0`。
+- 下载/调试：ST-Link V2（SWD）。控制板调试排针 J3：1=NRST、2=DEBUG_RX、3=DEBUG_TX、4=SWCLK、5=SWDIO、6=GND；控制板需独立 24V 供电。
+- 构建输出：`Application/MDK-ARM/ArbWave30/ArbWave30.axf` 与 `ArbWave30.hex`（构建产物已忽略，不入库）。
+- 完整烧录步骤（Keil 选择 ST-Link Debugger、SWD/Flash 设置、Download 与 `*IDN?` 验证）见 [用户操作手册 §7.1](../../docs/用户手册/用户操作手册.md)。
+
 ## 目录
 
 | 工程 | 说明 |
