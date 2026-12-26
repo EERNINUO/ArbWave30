@@ -40,13 +40,13 @@
 
 ## 🏷️ 版本约定
 
-| 对象 | 当前版本 | 说明 |
-|------|----------|------|
-| 交付包 | `v0.1.0` | SemVer；GitHub tag / Release 使用该版本 |
-| MCU 固件 | `v0.1.0` | 源码 `scpi_def.h` 的 `VERSION`，可通过 `*IDN?` 查询；仓库只保存源码，二进制随 Release 附件发布 |
-| FPGA 逻辑 | `v0.1.0` | 只读寄存器 `SYS_VERSION`（地址 `0x04`），`x.y.z` 按 3:4:4 编码（v0.1.0 = `0x0010`） |
-| 硬件 | 模拟板 `Rev A` / 控制板 `Rev A` | 两块板卡各自独立编号（Rev） |
-| 时钟配置（CDCI6214） | `v0.1.0` | 独立 SemVer，与模拟板 `Rev A` 配套；不属于主固件，经 IIC 配置排针由 USB2ANY + TICS Pro（推荐调试）或 `tools/clock_config/` 写入 |
+| 对象 | 当前版本 | 对应 Tag | 说明 |
+|------|----------|----------|------|
+| 交付包 | `v0.1.0` | `v0.1.0` | SemVer；默认已验证配套组合；GitHub Release 使用该 Tag |
+| MCU 固件 | `v0.1.0` | `mcu-v0.1.0` | 源码 `scpi_def.h` 的 `VERSION`，可通过 `*IDN?` 查询；仓库只保存源码，二进制随 Release 附件发布 |
+| FPGA 逻辑 | `v0.1.0` | `fpga-v0.1.0` | 只读寄存器 `SYS_VERSION`（地址 `0x04`），`x.y.z` 按 3:4:4 编码（v0.1.0 = `0x0010`） |
+| 硬件 | 模拟板 `Rev A` / MCU 控制板 `Rev A` | `hw-analog-revA` / `hw-control-revA` | 两块板卡各自独立编号（Rev） |
+| 时钟配置（CDCI6214） | `v0.1.0` | `clock-config-v0.1.0` | 独立 SemVer，与模拟板 `Rev A` 配套；不属于主固件，经 IIC 配置排针由 USB2ANY + TICS Pro（推荐调试）或 `tools/clock_config/` 写入 |
 
 完整约定见 [`docs/版本约定.md`](docs/版本约定.md)。
 
@@ -155,7 +155,6 @@ ArbWave30/
 │   ├── adr/                     # 架构决策记录
 │   ├── 硬件设计文档/             # 控制板 / 模拟板 / 板间接口
 │   ├── 设计笔记/                 # 滤波器等设计迭代
-│   ├── 调试笔记/                 # 实板调试记录
 │   ├── 用户手册/                 # SCPI 参考手册、操作手册
 │   ├── pic/                     # 文档图片
 │   ├── 时钟配置说明.md           # CDCI6214 配置与寄存器大小端说明
@@ -165,10 +164,8 @@ ArbWave30/
 │   └── LICENSE                  # CC-BY-SA-4.0
 ├── hardware/                    # 原理图 / PCB / BOM（CERN-OHL-S-2.0）
 │   ├── analog_board/            # 模拟板 KiCad 工程
-│   │   ├── .gerber/             # Gerber/钻孔输出（不入库，随 Release 附件发布）
 │   │   └── clock/               # CDCI6214 TICS Pro 工程与寄存器导出（配置 v0.1.0）
 │   ├── control_board/           # 控制板 KiCad 工程
-│   │   └── .gerber/             # Gerber/钻孔输出（不入库，随 Release 附件发布）
 │   └── LICENSE                  # CERN-OHL-S-2.0
 ├── firmware/                    # 固件与 FPGA 逻辑（GPL-3.0-only）
 │   ├── FPGA/                    # Verilog
@@ -197,7 +194,7 @@ ArbWave30/
 ## 🚀 快速开始
 
 > 项目处于 **v0.1.0（最小可行产品，MVP）发布准备阶段，未来版本会出现破坏兼容性的变更**。v0.1.0 发布内容：
-> - PCB 的 Gerber/钻孔文件与 BOM 随 GitHub Release 附件提供；Gerber 生成于各板卡目录的 `.gerber/`（不纳入 Git）
+> - PCB 的 Gerber/钻孔文件与 BOM 随 GitHub Release 附件提供
 > - 固件/FPGA 的二进制构建产物不提交到仓库，随 GitHub Release 附件提供；也可按下方说明自行构建
 > - 构建与烧录步骤见 `docs/用户手册/用户操作手册.md`、`firmware/MCU/README.md`、`firmware/FPGA/README.md`；构建前需补齐 ST USB Device Library（`firmware/MCU/README.md`），FPGA 需重新生成 IP（`firmware/FPGA/README.md`）
 > - CDCI6214 时钟配置需单独进行（主固件不含此功能），见 `docs/时钟配置说明.md` 与 `tools/clock_config/`；调试推荐 USB2ANY + TICS Pro
