@@ -33,7 +33,7 @@
 
 ---
 
-> 本分支为稳定发布版本。开发版本请见 [](https://github.com/EERNINUO/ArbWave30/tree/develop) 分支。
+> 本分支为稳定发布版本。开发版本请见 [`develop`](https://github.com/EERNINUO/ArbWave30/tree/develop) 分支。
 
 ## ⚠️ 更新状态
 正在准备首个发布 **v0.1.0（MVP）**。发布内容、构建说明与已知问题以 Release 说明为准。
